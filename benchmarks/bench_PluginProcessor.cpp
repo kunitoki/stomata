@@ -1,7 +1,7 @@
 /*
   ==============================================================================
 
-   YUP Template - DSP micro-benchmarks.
+   Stomata - DSP micro-benchmarks.
 
    These benchmarks exercise the real plugin processor, compiled once in the
    plugin core that the benchmark executable links. They are only built when

@@ -1,7 +1,7 @@
 /*
   ==============================================================================
 
-   YUP Template - DSP micro-benchmarks.
+   Stomata - DSP micro-benchmarks.
 
    The benchmarks link the plugin core when the plugin is built, so they can
    measure the real processor as well as the header-only sound engine

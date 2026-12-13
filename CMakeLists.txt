@@ -35,10 +35,10 @@ project_setup_deployment_target ()
 # The internal name of the project and the prefix of every target (no spaces).
 # It is also the name of the plugin target, so it must differ from
 # APP_PRODUCT_NAME and PLUGIN_PRODUCT_NAME (checked at configure time).
-set (PROJECT_NAME "YupTemplate")
+set (PROJECT_NAME "Stomata")
 
 # The display name of the whole product, used for the installers and archives.
-set (PRODUCT_NAME "YUP Template")
+set (PRODUCT_NAME "Stomata")
 
 # Short descriptive text for the product.
 set (PRODUCT_DESCRIPTION "A cross-platform application and audio plugin built with YUP.")
@@ -47,10 +47,10 @@ set (PRODUCT_DESCRIPTION "A cross-platform application and audio plugin built wi
 set (COMPANY_NAME "YUP Audio")
 
 # Bundle identifier of the product for macOS/iOS (reverse domain notation).
-set (BUNDLE_ID "audio.yup.yuptemplate")
+set (BUNDLE_ID "audio.yup.stomata")
 
 # Your website / support URL.
-set (PRODUCT_URL "https://github.com/kunitoki/yup-template")
+set (PRODUCT_URL "https://github.com/kunitoki/stomata")
 
 # Contact e-mail embedded in the application and plugin metadata.
 set (PRODUCT_EMAIL "support@yourcompany.com")
@@ -63,10 +63,10 @@ set (APPLICATION_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/app-icon.png")
 # The display name of the application shown to users (spaces allowed). It is the
 # name of the generated executable / .app bundle, so it must differ from
 # PLUGIN_PRODUCT_NAME when both targets are built.
-set (APP_PRODUCT_NAME "YUP Application")
+set (APP_PRODUCT_NAME "Stomata App")
 
 # Bundle identifier of the application for macOS/iOS (reverse domain notation).
-set (APP_BUNDLE_ID "audio.yup.yuptemplate.app")
+set (APP_BUNDLE_ID "audio.yup.stomata.app")
 
 # App Store category of the application for macOS/iOS (LSApplicationCategoryType).
 set (APP_CATEGORY "public.app-category.music")
@@ -75,22 +75,22 @@ set (APP_CATEGORY "public.app-category.music")
 
 # The display name of the plugin shown to users (spaces allowed). It is also the
 # name of the standalone application shipped with the plugin formats.
-set (PLUGIN_PRODUCT_NAME "YUP Instrument")
+set (PLUGIN_PRODUCT_NAME "Stomata Plugin")
 
 # Bundle identifier prefix of the plugin for macOS/iOS (reverse domain notation).
-set (PLUGIN_BUNDLE_ID "audio.yup.yuptemplate.plugin")
+set (PLUGIN_BUNDLE_ID "audio.yup.stomata.plugin")
 
 # Short descriptive text for the plugin.
 set (PLUGIN_DESCRIPTION "A simple polyphonic instrument built with YUP.")
 
 # Four character codes. These are case sensitive and must stay stable once shipped.
-set (PLUGIN_CODE "YpIn")              # Unique plugin id (AU subtype / AAX product id)
+set (PLUGIN_CODE "Stom")              # Unique plugin id (AU subtype / AAX product id)
 set (PLUGIN_MANUFACTURER_CODE "Yup!") # Manufacturer id (exactly 4 characters, one uppercase)
 
 # AAX plugin ids of the native and the AudioSuite variants (four characters
 # each, unique within the product and stable once shipped).
-set (PLUGIN_AAX_NATIVE_CODE "YpNa")
-set (PLUGIN_AAX_AUDIOSUITE_CODE "YpAs")
+set (PLUGIN_AAX_NATIVE_CODE "StNa")
+set (PLUGIN_AAX_AUDIOSUITE_CODE "StAs")
 
 # AAX plugin category.
 set (PLUGIN_AAX_CATEGORY "AAX_ePlugInCategory_SWGenerators")
@@ -100,7 +100,7 @@ set (PLUGIN_AAX_CATEGORY "AAX_ePlugInCategory_SWGenerators")
 # Unique id of the Windows installer (Inno Setup AppId). Generate your own GUID
 # for a real product (e.g. `powershell [guid]::NewGuid()`) and keep it stable
 # across releases so upgrades replace the previous installation.
-set (INSTALLER_GUID "28F190D9-1045-4E2D-B7BC-F7D875542C27")
+set (INSTALLER_GUID "88823EC4-8657-41E6-B9F1-893C36469814")
 
 # Platforms published by a tagged release (.github/workflows/release.yml), space
 # separated. Remove the ones your product does not support: their build jobs are

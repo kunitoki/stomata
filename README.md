@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/app-icon.png" alt="YUP Template" width="160" height="160">
+  <img src="assets/app-icon.png" alt="Stomata" width="160" height="160">
 </p>
 
 <h1 align="center">YUP Application and Plugin Template</h1>
 
 <p align="center">
-  <a href="https://github.com/kunitoki/yup-template/actions/workflows/build_macos.yml"><img src="https://github.com/kunitoki/yup-template/actions/workflows/build_macos.yml/badge.svg" alt="macOS"></a>
-  <a href="https://github.com/kunitoki/yup-template/actions/workflows/build_windows.yml"><img src="https://github.com/kunitoki/yup-template/actions/workflows/build_windows.yml/badge.svg" alt="Windows"></a>
-  <a href="https://github.com/kunitoki/yup-template/actions/workflows/build_linux.yml"><img src="https://github.com/kunitoki/yup-template/actions/workflows/build_linux.yml/badge.svg" alt="Linux"></a>
-  <a href="https://github.com/kunitoki/yup-template/actions/workflows/build_ios.yml"><img src="https://github.com/kunitoki/yup-template/actions/workflows/build_ios.yml/badge.svg" alt="iOS"></a>
-  <a href="https://github.com/kunitoki/yup-template/actions/workflows/build_android.yml"><img src="https://github.com/kunitoki/yup-template/actions/workflows/build_android.yml/badge.svg" alt="Android"></a>
-  <a href="https://github.com/kunitoki/yup-template/actions/workflows/build_wasm.yml"><img src="https://github.com/kunitoki/yup-template/actions/workflows/build_wasm.yml/badge.svg" alt="WebAssembly"></a>
-  <a href="https://github.com/kunitoki/yup-template/actions/workflows/coverage.yml"><img src="https://github.com/kunitoki/yup-template/actions/workflows/coverage.yml/badge.svg" alt="Coverage"></a>
+  <a href="https://github.com/kunitoki/stomata/actions/workflows/build_macos.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/build_macos.yml/badge.svg" alt="macOS"></a>
+  <a href="https://github.com/kunitoki/stomata/actions/workflows/build_windows.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/build_windows.yml/badge.svg" alt="Windows"></a>
+  <a href="https://github.com/kunitoki/stomata/actions/workflows/build_linux.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/build_linux.yml/badge.svg" alt="Linux"></a>
+  <a href="https://github.com/kunitoki/stomata/actions/workflows/build_ios.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/build_ios.yml/badge.svg" alt="iOS"></a>
+  <a href="https://github.com/kunitoki/stomata/actions/workflows/build_android.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/build_android.yml/badge.svg" alt="Android"></a>
+  <a href="https://github.com/kunitoki/stomata/actions/workflows/build_wasm.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/build_wasm.yml/badge.svg" alt="WebAssembly"></a>
+  <a href="https://github.com/kunitoki/stomata/actions/workflows/coverage.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/coverage.yml/badge.svg" alt="Coverage"></a>
 </p>
 
 A cross-platform **application** and **audio plugin** template built with the [YUP](https://github.com/kunitoki/yup)
@@ -63,7 +63,7 @@ makes sound on day one:
 ## Getting started
 
 This is a **GitHub template repository** — don't fork it. Click
-**[Use this template](https://github.com/kunitoki/yup-template/generate)** → *Create a new
+**[Use this template](https://github.com/kunitoki/stomata/generate)** → *Create a new
 repository* to start your own project from it, then clone your new repository.
 
 Because the project uses YUP as a git submodule, clone recursively:
