@@ -156,3 +156,9 @@ format:
 [doc("check source formatting without modifying files")]
 format-check:
   find source tests benchmarks -type f \( -name '*.h' -o -name '*.cpp' \) -print0 | xargs -0 clang-format --dry-run --Werror
+
+# =============================================================================
+# EXPERIMENTS
+# =============================================================================
+experiment:
+  uv run experiments/stoma_app.py live
