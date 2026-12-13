@@ -160,5 +160,10 @@ format-check:
 # =============================================================================
 # EXPERIMENTS
 # =============================================================================
-experiment:
-  uv run experiments/stoma_app.py live
+[doc("run the Python experiment, e.g. `just experiment live --experiment chimes`")]
+experiment *args="live":
+  uv run --project experiments stoma {{args}}
+
+[doc("run the tests of the Python experiment")]
+experiment-test:
+  uv run --project experiments pytest experiments/tests

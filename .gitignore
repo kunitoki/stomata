@@ -49,6 +49,8 @@ dist/
 .claude/
 .pytest_cache/
 .cache/
+__pycache__/
+.venv/
 
 # Coverage files
 *.gcda

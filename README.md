@@ -30,10 +30,9 @@ both the plugin and a standalone application; switch off the one you don't need 
 > Linux, iOS, Android and WebAssembly.
 
 > [!NOTE]
-> **Early days.** The ideas are being tried out in a Python sketch,
-> [`experiments/stoma_app.py`](experiments/stoma_app.py). It is an experiment, not a specification,
-> and nothing in it is final. The C++ plugin in `source/plugin/` is still the starting scaffold, a
-> small polyphonic instrument.
+> **Early days.** The ideas are being tried out in a Python sketch, [`experiments/`](experiments/).
+> It is an experiment, not a specification, and nothing in it is final. The C++ plugin in
+> `source/plugin/` is still the starting scaffold, a small polyphonic instrument.
 
 ---
 
@@ -64,24 +63,56 @@ want to evolve:
 
 ### Running the experiment
 
-It is a single script, and [`uv`](https://docs.astral.sh/uv/) resolves its dependencies from the
-header of the file. It opens a live view of the leaf: pores drawn as guard cells that open with
-their aperture and take the colour of the note they play, on tissue shaded by its CO₂.
+The sketch is a small Python project in `experiments/`, and [`uv`](https://docs.astral.sh/uv/)
+resolves its dependencies. It opens a live view of the leaf: pores drawn as guard cells that open
+with their aperture and take the colour of the note they play.
 
 ```bash
-just experiment                                        # live, with the visualizer
-uv run experiments/stoma_app.py live --preset drought  # base, melody, edge, ambient, dense, drought
-uv run experiments/stoma_app.py live --midi-in         # play it from the first MIDI input
-uv run experiments/stoma_app.py ports                  # list MIDI inputs and audio outputs
-uv run experiments/stoma_app.py render                 # render every preset to WAV
+just experiment                                  # live, with the visualizer
+just experiment live --preset drought            # base, melody, edge, ambient, dense, drought
+just experiment live --experiment chimes         # another experiment on the same leaf system
+just experiment live --midi-in                   # play it from the first MIDI input
+just experiment ports                            # list MIDI inputs and audio outputs
+just experiment render                           # render every preset to WAV
+just experiment-test                             # run its tests
 ```
 
-Its options and presets change as the ideas move.
+`just experiment ...` is `uv run --project experiments stoma ...`. Options and presets change as the
+ideas move.
+
+It comes in three layers under `experiments/src/`, so that a new idea only has to bring what is new
+about it:
+
+- **The leaf** (`stoma/leaf.py`) is the stomata system alone, without any sound: pores, the network
+  that couples them, and the rules they follow. Set its inputs (light, density, coupling, watering a
+  pore), step it, and read control signals (aperture, water, CO₂, stress) and trigger events (a pore
+  opened, closed, cavitated).
+
+  ```python
+  leaf = Leaf(*grid(5, 5), LeafRules(k_evap=1.2), rng=11)   # or ring(12), or any adjacency matrix
+  leaf.light, leaf.density, leaf.coupling = 1.0, 0.5, 2.0
+  events = leaf.step(dt)                                    # events.opened, .closed, .cavitated
+  leaf.aperture, leaf.water, leaf.co2, leaf.stress          # one value per pore
+  ```
+
+- **The experiments** (`stoma/experiments/`) turn a leaf into sound. `stoma/experiment.py` holds what
+  they share (parameters and presets, parameters that drift and can be taken over by MIDI or the
+  mouse), `stoma/audio.py` renders any of them to WAV or plays it live, `stoma/midi.py` feeds them a
+  MIDI file or a live port.
+  - `fm` — every pore is an FM voice on a tempo grid; MIDI notes fire pores and held chords set the
+    harmony.
+  - `chimes` — no tempo grid: a ring of pores where each opening strikes a chime, the sun circles the
+    ring, and a MIDI note only waters a pore.
+- **The views** — `stoma/ui.py` is the window and the drawing helpers, and each experiment has its
+  own `yup.Component` next to it (`fm_ui.py`, `chimes_ui.py`).
+
+A new experiment is a subclass of `Experiment` that builds a `Leaf` and implements `process()`,
+optionally with a view, added to `EXPERIMENTS` in `stoma/experiments/__init__.py`.
 
 ## What's inside
 
-- **`experiments/stoma_app.py`** — the Python sketch where the ideas are tried out, with its sound
-  engine and live view. Not final.
+- **`experiments/`** — the Python sketch where the ideas are tried out: the leaf system, the sound
+  experiments built on it and their live views. Not final.
 - **`source/app/`** — a standalone `YUPApplication` with a `DocumentWindow` (`MainWindow`).
 - **`PluginProcessor`** — currently a polyphonic instrument with four automatable parameters (`Gain`,
   `Waveform`, `Attack`, `Release`), each exposed to the host with proper units and value strings.

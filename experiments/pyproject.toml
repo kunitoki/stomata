@@ -1,0 +1,24 @@
+[project]
+name = "stoma"
+version = "0.1.0"
+description = "Stomata experiments: a leaf system, sound experiments driven by it and their live views"
+requires-python = ">=3.11, <3.14"
+dependencies = [
+    "mido>=1.3.3",
+    "numpy>=2.4.6",
+    "python-rtmidi>=1.5.8",
+    "scipy>=1.17.1",
+    "yup-audio>=2.0.1",
+]
+
+[project.scripts]
+stoma = "stoma.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
