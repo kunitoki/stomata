@@ -2,7 +2,9 @@
   <img src="assets/app-icon.png" alt="Stomata" width="160" height="160">
 </p>
 
-<h1 align="center">YUP Application and Plugin Template</h1>
+<h1 align="center">Stomata</h1>
+
+<p align="center"><em>A leaf that breathes sound.</em></p>
 
 <p align="center">
   <a href="https://github.com/kunitoki/stomata/actions/workflows/build_macos.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/build_macos.yml/badge.svg" alt="macOS"></a>
@@ -14,34 +16,80 @@
   <a href="https://github.com/kunitoki/stomata/actions/workflows/coverage.yml"><img src="https://github.com/kunitoki/stomata/actions/workflows/coverage.yml/badge.svg" alt="Coverage"></a>
 </p>
 
-A cross-platform **application** and **audio plugin** template built with the [YUP](https://github.com/kunitoki/yup)
-framework. A single source tree builds both a standalone application ("Hello, YUP!" window) and a
-small polyphonic instrument plugin you can rename and extend. Keep both, or switch off the one you
-don't need with `-DBUILD_APP=OFF` / `-DBUILD_PLUGIN=OFF`.
+**Stomata** is an audio plugin that simulates the *stomata* of a leaf, the microscopic pores a plant
+opens and closes to breathe, and fuses that biology with sound: the living state of the leaf is used
+to produce audio or to control it. A patch of leaf tissue is modelled as a grid of pores that react
+to light, water and CO₂ and influence their neighbours, and everything you hear follows from how
+open, how hydrated and how stressed each pore is.
+
+It is built with the [YUP](https://github.com/kunitoki/yup) framework. A single source tree builds
+both the plugin and a standalone application; switch off the one you don't need with
+`-DBUILD_APP=OFF` / `-DBUILD_PLUGIN=OFF`.
 
 > Plugin formats: **CLAP · VST3 · AU · AUv3 · LV2 · AAX · Standalone** — targeting macOS, Windows,
 > Linux, iOS, Android and WebAssembly.
 
-> [!TIP]
-> This is a **template repository**. Click **Use this template** on GitHub to create your own
-> application or plugin repository from it — see [Getting started](#getting-started).
+> [!NOTE]
+> **Early days.** The ideas are being tried out in a Python sketch,
+> [`experiments/stoma_app.py`](experiments/stoma_app.py). It is an experiment, not a specification,
+> and nothing in it is final. The C++ plugin in `source/plugin/` is still the starting scaffold, a
+> small polyphonic instrument.
 
 ---
 
+## Ideas we are exploring
+
+The experiment is where ideas take shape before they move into the plugin. These are the ones we
+want to evolve:
+
+- **The leaf as a living system** — a grid of pores, each with its own water and CO₂. Light opens a
+  pore, an open pore takes in CO₂ and loses water, and the CO₂ closes it again. Because CO₂ spreads
+  to the neighbours, openings travel across the tissue in patches and waves, and the leaf never
+  quite settles.
+- **Biology that produces sound** — every pore is a voice. How open it is decides whether it speaks,
+  how loudly, and which note it leans towards, so rhythm and melody come out of the physiology
+  instead of being sequenced.
+- **Biology that controls sound** — aperture, hydration, CO₂ and stress are slow, organic, correlated
+  signals. The same state that makes sound can steer it.
+- **Water stress** — a pore that stays open while dehydrated is under stress, and stressed plants
+  click as their water columns break (xylem cavitation). The leaf gets a second voice that only
+  appears when it is thirsty.
+- **A leaf you can play or leave alone** — left alone, its conditions drift and the music mutates by
+  itself. Played, notes wake the pores closest in pitch, held chords set the harmony, controllers
+  take over single parameters, and touching a pore waters it.
+- **Listening from inside the leaf** — a listening point wanders across the tissue, or is dragged,
+  and decides what is near, far, left and right.
+- **Climates instead of patches** — a preset is closer to weather than to a sound: a drought raises
+  light and evaporation, and the leaf starts to crackle.
+
+### Running the experiment
+
+It is a single script, and [`uv`](https://docs.astral.sh/uv/) resolves its dependencies from the
+header of the file. It opens a live view of the leaf: pores drawn as guard cells that open with
+their aperture and take the colour of the note they play, on tissue shaded by its CO₂.
+
+```bash
+just experiment                                        # live, with the visualizer
+uv run experiments/stoma_app.py live --preset drought  # base, melody, edge, ambient, dense, drought
+uv run experiments/stoma_app.py live --midi-in         # play it from the first MIDI input
+uv run experiments/stoma_app.py ports                  # list MIDI inputs and audio outputs
+uv run experiments/stoma_app.py render                 # render every preset to WAV
+```
+
+Its options and presets change as the ideas move.
+
 ## What's inside
 
-The template is a complete, working application and synthesizer so you have something that runs and
-makes sound on day one:
-
-- **`source/app/`** — a standalone `YUPApplication` with a `DocumentWindow` (`MainWindow`), the
-  starting point for a desktop, mobile or web application.
-- **`PluginProcessor`** — a polyphonic instrument with four automatable parameters (`Gain`,
+- **`experiments/stoma_app.py`** — the Python sketch where the ideas are tried out, with its sound
+  engine and live view. Not final.
+- **`source/app/`** — a standalone `YUPApplication` with a `DocumentWindow` (`MainWindow`).
+- **`PluginProcessor`** — currently a polyphonic instrument with four automatable parameters (`Gain`,
   `Waveform`, `Attack`, `Release`), each exposed to the host with proper units and value strings.
 - **`PluginEditor`** — a resizable UI (knobs + playable keyboard) that preserves its aspect ratio and
   scales cleanly at any size.
-- **`source/shared/dsp/SynthVoice.h`** — a header-only, standard-library-only oscillator + envelope engine,
-  trivial to unit test and to replace with your own DSP. Code in `source/shared/` is visible to both
-  the application and the plugin.
+- **`source/shared/dsp/SynthVoice.h`** — a header-only, standard-library-only oscillator + envelope
+  engine, trivial to unit test. Code in `source/shared/` is visible to both the application and the
+  plugin.
 - **Tests** — a GoogleTest suite wired into YUP's shared test runner (`tests/main.cpp` is a single
   macro). On desktop it links the plugin core, so the plugin sources compile once and the tests see
   the real `YupPlugin_*` definitions and embedded resources.
@@ -59,18 +107,15 @@ makes sound on day one:
   - Windows: Visual Studio 2022/2026
   - Linux: GCC/Clang + the audio/X11/GL dev packages (see `.github/workflows/build_linux.yml`)
 - [`just`](https://github.com/casey/just) *(optional, for the convenience recipes below)*
+- [`uv`](https://docs.astral.sh/uv/) *(optional, to run the Python experiment)*
 
 ## Getting started
 
-This is a **GitHub template repository** — don't fork it. Click
-**[Use this template](https://github.com/kunitoki/stomata/generate)** → *Create a new
-repository* to start your own project from it, then clone your new repository.
-
-Because the project uses YUP as a git submodule, clone recursively:
+Stomata uses YUP as a git submodule, so clone recursively:
 
 ```bash
-git clone --recursive https://github.com/<you>/<your-project>.git
-cd <your-project>
+git clone --recursive https://github.com/kunitoki/stomata.git
+cd stomata
 ```
 
 Already cloned without `--recursive`? Pull the submodule in:
@@ -183,8 +228,8 @@ signing options and layout.
 
 ## Configuration
 
-Edit the variables near the top of `CMakeLists.txt` to make the template your own, by hand or with
-the rename script:
+The product is configured by the variables near the top of `CMakeLists.txt`. Change them by hand or
+with the rename script:
 
 ```bash
 just rename --project-name MySynth --product-name "My Synth" --plugin-name "My Synth Plugin" \
@@ -259,6 +304,7 @@ blocks the release. The build workflows run on every push, and on pull requests 
 ├── VERSION                 # Single source of truth for the version
 ├── cmake/utilities.cmake   # Shared CMake helper macros
 ├── scripts/                # Project rename script
+├── experiments/            # Python sketches of the ideas (not final)
 ├── assets/                 # Application icon (png/ico/icns)
 ├── source/
 │   ├── app/                # Standalone application (YUPApplication + MainWindow)
@@ -274,5 +320,5 @@ blocks the release. The build workflows run on every push, and on pull requests 
 
 ## License
 
-This template is distributed under the terms of the [LICENSE](LICENSE) file. YUP has its own license;
+Stomata is distributed under the terms of the [LICENSE](LICENSE) file. YUP has its own license;
 see the [YUP repository](https://github.com/kunitoki/yup).
